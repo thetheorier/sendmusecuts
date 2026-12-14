@@ -1,6 +1,6 @@
 # sendMuseCuts 計画書
 
-版: 1.0.7
+版: 1.0.8
 日付: 2026/12/14
 
 ## 1. これは何か
@@ -8,6 +8,12 @@
 sendMuseCuts は、iPhoneショートカットから Muse へデータを送るための仕組みである。
 MuseCuts が Muse と iPhoneショートカットの双方向連携全体を指すのに対し、sendMuseCuts はそのうち「iPhone → Muse」の送り口を担う。
 受け取った後に Muse がどうするかは各ユーザーの Muse に任せる。あくまで「MuseCuts に送る」ための入口であり、そのため専用タグ `#MuseCuts` が必須である。タグがあれば、受け取る側の Muse も「これは MuseCuts 向けの送信だ」と把握しやすい。
+
+MuseCuts は、Muse と iPhoneショートカットが双方向にやりとりするための仕組みそのものである。往路（Muse → iPhone）は通知オートメーション経由でショートカットを発火させるもので、受け口レシピ MuseCutsCore がその基盤を提供する。復路（iPhone → Muse）が本計画書の sendMuseCuts である。込み入った仕組みやメッセージ構文は、各ユーザーが好みでカスタム・ルール化する前提である。
+
+MuseCuts 計画書:
+- 日本語版: https://github.com/thetheorier/musecuts/blob/main/MuseCuts-1-0.md
+- 英語版: https://github.com/thetheorier/musecuts/blob/main/MuseCuts-plan.md
 
 本計画書は次の4つの柱からなる。
 
@@ -283,3 +289,5 @@ function jsonOut(obj, status) {
   return out;
 }
 ```
+
+![Store Contents で secret を隠す例](IMG_1160.jpeg)
