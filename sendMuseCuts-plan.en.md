@@ -1,6 +1,6 @@
 # sendMuseCuts Plan
 
-Version: 1.0.7
+Version: 1.0.8
 Date: 2026/12/14
 
 ## 1. What this is
@@ -8,6 +8,12 @@ Date: 2026/12/14
 sendMuseCuts is a mechanism for sending data from iPhone Shortcuts to Muse.
 While MuseCuts refers to the overall two-way integration between Muse and iPhone Shortcuts, sendMuseCuts covers the "iPhone → Muse" sending side.
 What Muse does after receiving is up to each user's Muse. This is purely an entrance for "sending to MuseCuts", which is why the dedicated tag `#MuseCuts` is required. With the tag, the receiving Muse can easily tell "this is a submission for MuseCuts".
+
+MuseCuts is the mechanism itself for two-way communication between Muse and iPhone Shortcuts. The outbound path (Muse → iPhone) fires Shortcuts via notification automations, with the receiver recipe MuseCutsCore providing the base. The return path (iPhone → Muse) is sendMuseCuts, covered by this plan. Intricate mechanisms and message syntax are expected to be customized and ruled by each user to their taste.
+
+MuseCuts plan:
+- Japanese: https://github.com/thetheorier/musecuts/blob/main/MuseCuts-1-0.md
+- English: https://github.com/thetheorier/musecuts/blob/main/MuseCuts-plan.md
 
 This plan consists of four pillars.
 
@@ -283,3 +289,5 @@ function jsonOut(obj, status) {
   return out;
 }
 ```
+
+![Hiding the secret with Store Contents](IMG_1160.jpeg)
