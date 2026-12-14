@@ -1,13 +1,15 @@
 # sendMuseCuts Plan
 
-Version: 1.0.8
+Version: 1.0.10
 Date: 2026/12/14
 
 ## 1. What this is
 
+![Two-way integration overview](musecuts-en.png)
+
 sendMuseCuts is a mechanism for sending data from iPhone Shortcuts to Muse.
 While MuseCuts refers to the overall two-way integration between Muse and iPhone Shortcuts, sendMuseCuts covers the "iPhone → Muse" sending side.
-What Muse does after receiving is up to each user's Muse. This is purely an entrance for "sending to MuseCuts", which is why the dedicated tag `#MuseCuts` is required. With the tag, the receiving Muse can easily tell "this is a submission for MuseCuts".
+What Muse does after receiving is up to each user's Muse. This is purely an entrance for "sending to MuseCuts", which is why the dedicated tag `sendMuseCuts` is required. With the tag, the receiving Muse can easily tell "this is a submission for MuseCuts".
 
 MuseCuts is the mechanism itself for two-way communication between Muse and iPhone Shortcuts. The outbound path (Muse → iPhone) fires Shortcuts via notification automations, with the receiver recipe MuseCutsCore providing the base. The return path (iPhone → Muse) is sendMuseCuts, covered by this plan. Intricate mechanisms and message syntax are expected to be customized and ruled by each user to their taste.
 
@@ -43,7 +45,7 @@ Shortcuts can read Google Drive files but apparently cannot save to it, so GAS h
 
 The standard storage method is "append to a single file". Creating a new file per submission is also possible, but files keep accumulating, so appending is the standard.
 
-- Append position is at the end by default; prepending (newest on top) is also an option
+- Prepending (newest on top) is the default; appending at the end is also an option. Entries are separated by two blank lines
 - You may switch to the new-file method if you prefer. In that case, Muse's monitoring becomes "new file detection" (§6)
 
 ## 4. Pillar 2: What GAS code to write
@@ -52,7 +54,8 @@ The code changes with the storage format and the sending fields you need. The fo
 
 ### Sending fields
 
-- `tag`: Required. Fixed value `#MuseCuts`. In the sample code, a missing or mismatched tag is an error. Whether to change to another policy (e.g. accept mismatches) is the user's choice
+- `tag`: Required. Fixed value `sendMuseCuts`. In the sample code, a missing or mismatched tag is an error. Whether to change to another policy (e.g. accept mismatches) is the user's choice
+- `to`: Optional. Destination (the example uses `Muse`)
 - `text`: Optional. Body text
 - `value`: Optional. A number
 - `id`: Optional. Whether to use it for deduplication or branching is up to the user
@@ -64,9 +67,8 @@ The code changes with the storage format and the sending fields you need. The fo
 Field names are in English.
 
 ```
-tag: #MuseCuts
+tag: sendMuseCuts
 created: 2026/12/14 10:00:00
-from: iPhone
 to: Muse
 text: ...
 value: 12345
